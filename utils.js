@@ -1,5 +1,5 @@
 /* ============================================================
-   TAX TOOLKIT UK — Global Utilities (utils.js)
+   TAX TOOLKIT UK: Global Utilities (utils.js)
    Shared formatting, nav behaviour, chart helpers, FAQ, animations
    ============================================================ */
 
@@ -82,31 +82,37 @@ function round(val, dp = 2) {
 
 
 /* ============================================================
-   UK TAX HELPERS — 2025/26
+   UK TAX HELPERS: 2026/27
+   Sources: GOV.UK "Rates and thresholds for employers 2026 to 2027",
+   Budget 2025 OOTLAR Annex A, gov.scot Scottish Income Tax 2026 to 2027.
    ============================================================ */
 
-const TAX_YEAR = '2025/26';
+const TAX_YEAR = '2026/27';
 
+// Bands are expressed in TAXABLE income (after the personal allowance),
+// which is how HMRC defines them. This keeps the bands correct when the
+// personal allowance is tapered away above £100,000.
 const TAX_BANDS_ENGLAND = [
-  { name: 'Personal allowance', min: 0,      max: 12570,  rate: 0.00 },
-  { name: 'Basic rate',         min: 12570,  max: 50270,  rate: 0.20 },
-  { name: 'Higher rate',        min: 50270,  max: 125140, rate: 0.40 },
-  { name: 'Additional rate',    min: 125140, max: Infinity, rate: 0.45 },
+  { name: 'Basic rate',      min: 0,      max: 37700,    rate: 0.20 },
+  { name: 'Higher rate',     min: 37700,  max: 125140,   rate: 0.40 },
+  { name: 'Additional rate', min: 125140, max: Infinity, rate: 0.45 },
 ];
 
+// Scottish bands 2026/27 (gross equivalents with the standard allowance:
+// starter £12,571 to £16,537, basic to £29,526, intermediate to £43,662,
+// higher to £75,000, advanced to £125,140, top above).
 const TAX_BANDS_SCOTLAND = [
-  { name: 'Personal allowance', min: 0,      max: 12570,  rate: 0.00 },
-  { name: 'Starter rate',       min: 12570,  max: 14876,  rate: 0.19 },
-  { name: 'Basic rate',         min: 14876,  max: 26561,  rate: 0.20 },
-  { name: 'Intermediate rate',  min: 26561,  max: 43662,  rate: 0.21 },
-  { name: 'Higher rate',        min: 43662,  max: 75000,  rate: 0.42 },
-  { name: 'Advanced rate',      min: 75000,  max: 125140, rate: 0.45 },
-  { name: 'Top rate',           min: 125140, max: Infinity, rate: 0.48 },
+  { name: 'Starter rate',      min: 0,      max: 3967,     rate: 0.19 },
+  { name: 'Basic rate',        min: 3967,   max: 16956,    rate: 0.20 },
+  { name: 'Intermediate rate', min: 16956,  max: 31092,    rate: 0.21 },
+  { name: 'Higher rate',       min: 31092,  max: 62430,    rate: 0.42 },
+  { name: 'Advanced rate',     min: 62430,  max: 125140,   rate: 0.45 },
+  { name: 'Top rate',          min: 125140, max: Infinity, rate: 0.48 },
 ];
 
 /**
  * Calculate adjusted personal allowance (tapered above £100k)
- * @param {number} income
+ * @param {number} income - adjusted net income
  */
 function getPersonalAllowance(income) {
   const BASE_PA = 12570;
@@ -116,38 +122,28 @@ function getPersonalAllowance(income) {
 }
 
 /**
- * Calculate income tax for a given gross income (England/Wales/NI)
- * Returns an object with { totalTax, effectiveRate, bands[] }
- * @param {number} income
+ * Calculate income tax on non-savings income.
+ * Returns an object with { totalTax, effectiveRate, breakdown[], personalAllowance }
+ * @param {number} income - gross non-savings income
  * @param {boolean} [scotland=false]
+ * @param {number} [paOverride] - personal allowance to use, when the taper
+ *        depends on other income (for example dividends)
  */
-function calcIncomeTax(income, scotland = false) {
-  const pa = getPersonalAllowance(income);
+function calcIncomeTax(income, scotland = false, paOverride) {
+  const pa = typeof paOverride === 'number' ? paOverride : getPersonalAllowance(income);
   const taxableIncome = Math.max(0, income - pa);
   const bands = scotland ? TAX_BANDS_SCOTLAND : TAX_BANDS_ENGLAND;
 
   let totalTax = 0;
   const breakdown = [];
 
-  // Build adjusted bands with PA taken into account
-  const adjustedBands = bands.map(b => ({
-    ...b,
-    min: Math.max(0, b.min - pa),
-    max: b.max === Infinity ? Infinity : Math.max(0, b.max - pa),
-  })).filter(b => b.rate > 0);
-
-  adjustedBands.forEach(band => {
+  bands.forEach(band => {
     if (taxableIncome <= band.min) return;
     const bandIncome = Math.min(taxableIncome, band.max) - band.min;
     if (bandIncome <= 0) return;
     const tax = bandIncome * band.rate;
     totalTax += tax;
-    breakdown.push({
-      name: band.name,
-      income: bandIncome,
-      rate: band.rate,
-      tax,
-    });
+    breakdown.push({ name: band.name, income: bandIncome, rate: band.rate, tax });
   });
 
   const effectiveRate = income > 0 ? (totalTax / income) * 100 : 0;
@@ -155,7 +151,7 @@ function calcIncomeTax(income, scotland = false) {
 }
 
 /**
- * Calculate employee NI (Class 1) for 2025/26
+ * Calculate employee NI (Class 1) for 2026/27
  * @param {number} grossSalary
  */
 function calcEmployeeNI(grossSalary) {
@@ -173,7 +169,7 @@ function calcEmployeeNI(grossSalary) {
 }
 
 /**
- * Calculate employer NI (Class 1) for 2025/26
+ * Calculate employer NI (Class 1) for 2026/27
  * Secondary threshold: £5,000/year
  * @param {number} grossSalary
  */
@@ -184,7 +180,7 @@ function calcEmployerNI(grossSalary) {
 }
 
 /**
- * Calculate Class 4 NI (self-employed) for 2025/26
+ * Calculate Class 4 NI (self-employed) for 2026/27
  * @param {number} profit
  */
 function calcClass4NI(profit) {
@@ -201,64 +197,54 @@ function calcClass4NI(profit) {
 }
 
 /**
- * Calculate dividend tax for 2025/26
- * Requires knowing the taxpayer's income tax band
+ * Calculate dividend tax for 2026/27
+ * Dividend rates 2026/27: 10.75% ordinary, 35.75% upper, 39.35% additional.
+ * Dividends are taxed last, use any unused personal allowance, and are taxed
+ * on UK (not Scottish) bands. The £500 allowance is a 0% band that still uses
+ * up band space.
  * @param {number} dividends - gross dividend income
- * @param {number} otherIncome - employment/self-employment income
- * @param {boolean} scotland
+ * @param {number} otherIncome - employment, self-employment, rental and savings income
+ * @param {boolean} scotland - not used for rates (dividend bands are UK-wide)
  */
 function calcDividendTax(dividends, otherIncome, scotland = false) {
   const ALLOWANCE = 500;
-  const taxableDiv = Math.max(0, dividends - ALLOWANCE);
-  if (taxableDiv <= 0) return { tax: 0, breakdown: [] };
-
-  // Determine where dividends sit in the tax bands
-  const pa = getPersonalAllowance(otherIncome + dividends);
-  const taxableOther = Math.max(0, otherIncome - pa);
-
-  // Dividend tax rates (same regardless of Scottish income tax residency — dividends are UK-wide)
-  const BASIC_LIMIT = 50270 - Math.max(0, otherIncome - pa) - pa;
+  const BASIC_LIMIT = 37700;
   const HIGHER_LIMIT = 125140;
+  const RATES = { basic: 0.1075, higher: 0.3575, additional: 0.3935 };
 
+  const pa = getPersonalAllowance(otherIncome + dividends);
+  const paLeft = Math.max(0, pa - otherIncome);
+  const taxableOther = Math.max(0, otherIncome - pa);
+  const divAfterPA = Math.max(0, dividends - paLeft);
+  const allowanceUsed = Math.min(divAfterPA, ALLOWANCE);
+
+  // Dividends sit on top of other taxable income. The allowance takes the
+  // first slice of that space, then the rest is taxed band by band.
+  let pos = taxableOther + allowanceUsed;
+  let remaining = divAfterPA - allowanceUsed;
   let tax = 0;
   const breakdown = [];
-  let remaining = taxableDiv;
 
-  // How much basic rate band is left after other income?
-  const basicBandUsed = Math.max(0, Math.min(taxableOther, 37700)); // 50270 - 12570
-  const basicBandLeft = Math.max(0, 37700 - basicBandUsed);
-
-  // Dividends at basic rate (8.75%)
-  const atBasic = Math.min(remaining, basicBandLeft);
-  if (atBasic > 0) {
-    const t = atBasic * 0.0875;
+  const slices = [
+    { band: 'Basic rate', top: BASIC_LIMIT, rate: RATES.basic },
+    { band: 'Higher rate', top: HIGHER_LIMIT, rate: RATES.higher },
+    { band: 'Additional rate', top: Infinity, rate: RATES.additional },
+  ];
+  slices.forEach(sl => {
+    if (remaining <= 0 || pos >= sl.top) return;
+    const amount = Math.min(remaining, sl.top - pos);
+    const t = amount * sl.rate;
     tax += t;
-    breakdown.push({ band: 'Basic rate', income: atBasic, rate: 0.0875, tax: t });
-    remaining -= atBasic;
-  }
+    breakdown.push({ band: sl.band, income: amount, rate: sl.rate, tax: t });
+    remaining -= amount;
+    pos += amount;
+  });
 
-  // Dividends at higher rate (33.75%)
-  const higherBandCapacity = Math.max(0, 125140 - 50270);
-  const atHigher = Math.min(remaining, higherBandCapacity);
-  if (atHigher > 0) {
-    const t = atHigher * 0.3375;
-    tax += t;
-    breakdown.push({ band: 'Higher rate', income: atHigher, rate: 0.3375, tax: t });
-    remaining -= atHigher;
-  }
-
-  // Additional rate (39.35%)
-  if (remaining > 0) {
-    const t = remaining * 0.3935;
-    tax += t;
-    breakdown.push({ band: 'Additional rate', income: remaining, rate: 0.3935, tax: t });
-  }
-
-  return { tax, breakdown, allowanceUsed: Math.min(dividends, ALLOWANCE) };
+  return { tax, breakdown, allowanceUsed, paUsed: Math.min(paLeft, dividends) };
 }
 
 /**
- * Calculate Capital Gains Tax for 2025/26
+ * Calculate Capital Gains Tax for 2026/27
  * @param {number} gain - net gain after costs
  * @param {number} otherIncome - to determine taxpayer's band
  * @param {'shares'|'property'|'other'} assetType
@@ -314,12 +300,14 @@ function initNav() {
   onScroll();
 
   // Mark active nav link based on current page
-  const path = window.location.pathname.split('/').pop() || 'index.html';
+  // Cloudflare serves extensionless URLs (/cgt-calculator), so compare page
+  // names without ".html" and treat the root as "index".
+  const pageName = p => (p.split('#')[0].split('/').pop() || 'index').replace(/\.html$/, '');
+  const path = pageName(window.location.pathname);
   document.querySelectorAll('.nav-link, .mobile-nav-item').forEach(el => {
     const href = el.getAttribute('href');
     if (!href) return;
-    const hrefPage = href.split('/').pop().split('#')[0];
-    if (hrefPage === path) el.classList.add('active');
+    if (pageName(href) === path) el.classList.add('active');
   });
 }
 
@@ -395,7 +383,7 @@ function initCurrencyInput(inputEl) {
   inputEl.addEventListener('blur', () => {
     const val = parseCurrency(inputEl.value);
     if (val > 0) {
-      // Don't format, just clean up stray symbols — keep it editable
+      // Don't format, just clean up stray symbols, keep it editable
       inputEl.value = val.toFixed(0);
     }
   });
@@ -451,7 +439,7 @@ function toggleClass(el, cls, force) {
 
 /* ============================================================
    CHART RENDERER (lightweight bar chart via SVG)
-   For breakdown visualisations — no Chart.js dependency
+   For breakdown visualisations, no Chart.js dependency
    ============================================================ */
 
 /**

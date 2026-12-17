@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-Disallow: /404.html
+Disallow: /404
 
-# Sitemap location — update with your domain before go-live
-# Sitemap: https://taxtoolkit.uk/sitemap.xml
+Sitemap: https://taxtoolkit.uk/sitemap.xml

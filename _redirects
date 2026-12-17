@@ -1,5 +1,6 @@
-# Netlify redirects
-# These are ignored by GitHub Pages but ready for when you move to a custom domain on Netlify
-
-# 404 fallback
-/*    /404.html   404
+# Cloudflare Pages redirects
+# Pages already serves 404.html for unknown paths and strips .html from URLs.
+# Keep the build template and handover notes off the public site.
+/_template       /  301
+/_template.html  /  301
+/README.md       /  301

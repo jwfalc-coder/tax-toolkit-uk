@@ -1,4 +1,4 @@
-# Tax Toolkit UK — Claude Code Handover Document
+# Tax Toolkit UK: Claude Code Handover Document
 
 > **For Claude Code sessions:** Read this document fully before touching any file. All conventions, decisions and pending tasks are documented here. Do not deviate from established patterns without updating this file.
 
