@@ -1,39 +1,39 @@
 # Tax Toolkit UK
-> Free UK tax calculators for 2025/26. All figures use current HMRC rates.
+> Free UK tax calculators for 2026/27. All figures use HMRC rates for the 2026/27 tax year.
 > Independently operated. Not financial advice.
 
 ## About
-Tax Toolkit UK provides 14 free tax calculators across 4 categories covering income tax, self assessment, business tax, salary sacrifice, and property. Every calculator uses 2025/26 HMRC rates and is self-contained — no login, no data collection, no paywalls.
+Tax Toolkit UK provides 14 free tax calculators across 4 categories covering income tax, self assessment, business tax, salary sacrifice, and property. Every calculator uses 2026/27 HMRC rates and runs in your browser with no login and no paywall. Figures you enter are not sent to us.
 
 ## Tool Index
 
 ### Income Tax & Self Assessment
-- Self Assessment Tax Calculator 2025/26: /self-assessment-calculator.html
-- Dividend Tax Calculator 2025/26: /dividend-tax-calculator.html
-- Capital Gains Tax Calculator 2025/26: /cgt-calculator.html
-- Marriage Allowance Calculator: /marriage-allowance-calculator.html
-- Tax Code Checker UK 2025/26: /tax-code-checker.html
+- Self Assessment Tax Calculator 2026/27: https://taxtoolkit.uk/self-assessment-calculator
+- Dividend Tax Calculator 2026/27: https://taxtoolkit.uk/dividend-tax-calculator
+- Capital Gains Tax Calculator 2026/27: https://taxtoolkit.uk/cgt-calculator
+- Marriage Allowance Calculator: https://taxtoolkit.uk/marriage-allowance-calculator
+- Tax Code Checker UK 2026/27: https://taxtoolkit.uk/tax-code-checker
 
 ### Business & Freelance
-- IR35 Checker: /ir35-checker.html
-- Salary vs Dividends Calculator 2025/26: /salary-vs-dividends-calculator.html
-- VAT Threshold Calculator: /vat-threshold-calculator.html
-- Employer Cost Calculator UK 2025/26: /employer-cost-calculator.html
+- IR35 Checker: https://taxtoolkit.uk/ir35-checker
+- Salary vs Dividends Calculator 2026/27: https://taxtoolkit.uk/salary-vs-dividends-calculator
+- VAT Threshold Calculator: https://taxtoolkit.uk/vat-threshold-calculator
+- Employer Cost Calculator UK 2026/27: https://taxtoolkit.uk/employer-cost-calculator
 
 ### Salary Sacrifice & Benefits
-- Salary Sacrifice Calculator 2025/26: /salary-sacrifice-calculator.html
-- Student Loan Repayment Calculator: /student-loan-calculator.html
-- Pension Tax Relief Calculator: /pension-calculator.html
+- Salary Sacrifice Calculator 2026/27: https://taxtoolkit.uk/salary-sacrifice-calculator
+- Student Loan Repayment Calculator: https://taxtoolkit.uk/student-loan-calculator
+- Pension Tax Relief Calculator: https://taxtoolkit.uk/pension-calculator
 
 ### Property & Capital
-- Inheritance Tax Calculator UK: /inheritance-tax-calculator.html
-- Rental Income Tax Calculator: /rental-income-tax-calculator.html
+- Inheritance Tax Calculator UK: https://taxtoolkit.uk/inheritance-tax-calculator
+- Rental Income Tax Calculator: https://taxtoolkit.uk/rental-income-tax-calculator
 
 ## Supporting Pages
-- Homepage (all tools): /index.html
-- About: /about.html
-- Privacy Policy: /privacy.html
-- Contact: /contact.html
+- Homepage (all tools): https://taxtoolkit.uk/
+- About: https://taxtoolkit.uk/about
+- Privacy Policy: https://taxtoolkit.uk/privacy
+- Contact: https://taxtoolkit.uk/contact
 
 ## Rate Update Policy
 All tax rates updated each April following the new UK tax year.
