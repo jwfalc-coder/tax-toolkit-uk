@@ -170,6 +170,12 @@ Forest green (#1e5c3a) rounded square with white "TT": `favicon.svg`, `favicon.i
 
 ## 11. Change log
 
+### 17 December 2026: about page description and cookie banner (PR #5)
+Why: a policy check found the About page meta description (and its `og:description` and schema) still said "no ads, no data collected", although AdSense runs on every page.
+- About page description now reads "Free UK tax calculators built on HMRC's official 2026/27 rates. No sign-up, and the figures you enter never leave your browser."
+- Cookie banner wording: it said cookies were only for Google Analytics, although AdSense is on every page. It now says Accept covers Google Analytics, that ads come from Google AdSense and use advertising cookies, and that Google asks separately before showing personalised ads. All pages and the template.
+- Checked locally at 1280px and 375px.
+
 ### 17 December 2026: favicon and phone layout (PR #3)
 Why: the visual check found no favicon (`/favicon.ico` returned 404, so tabs showed a blank globe) and a cramped dividend rates table on phones.
 - Added the "TT" favicon set (section 10) to all pages and the template.
