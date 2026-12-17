@@ -174,6 +174,7 @@ Forest green (#1e5c3a) rounded square with white "TT": `favicon.svg`, `favicon.i
 Why: a policy check found the About page meta description (and its `og:description` and schema) still said "no ads, no data collected", although AdSense runs on every page.
 - About page description now reads "Free UK tax calculators built on HMRC's official 2026/27 rates. No sign-up, and the figures you enter never leave your browser."
 - Cookie banner wording: it said cookies were only for Google Analytics, although AdSense is on every page. It now says Accept covers Google Analytics, that ads come from Google AdSense and use advertising cookies, and that Google asks separately before showing personalised ads. All pages and the template.
+- About page: new "Who runs this site" section saying the site is run by an independent UK publisher (Josh's chosen wording). The About page's privacy paragraph now also mentions AdSense cookies.
 - Checked locally at 1280px and 375px.
 
 ### 17 December 2026: favicon and phone layout (PR #3)
